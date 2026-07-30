@@ -10,14 +10,16 @@
 
 ## Current status
 
-The Python package and documentation topology are bootstrapped. S1 is implemented
-on `feature/lineage-v0`; S2–S10 are pending.
+The Python package and documentation topology are bootstrapped. S1–S4 are
+implemented on `feature/lineage-v0`; S5–S10 are pending.
 
 ## Public interfaces and storage
 
 S1 provides the append-only JSONL ledger, immutable SHA-256 blob store,
 artifact/version facts, parent-DAG history, ordered change feed, and integrity
-verification. Contracts are not yet published.
+verification. Six digest-pinned profiles provide bounded parsing and safe YAML,
+canonical normalization, typed scalar/set/sequence/prose diffs, and deterministic
+risk classification with named rules. Contracts are not yet published.
 
 ## Verification
 

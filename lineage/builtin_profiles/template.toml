@@ -1,0 +1,6 @@
+name = "template"
+format = "text"
+
+[fields]
+body = { type = "prose", semantics = "instruction" }
+

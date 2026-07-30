@@ -1,0 +1,8 @@
+name = "checklist"
+format = "yaml"
+
+[fields]
+name = { type = "scalar", semantics = "identity" }
+items = { type = "seq", semantics = "procedure" }
+constraints = { type = "set", semantics = "constraint" }
+

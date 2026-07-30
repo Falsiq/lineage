@@ -1,0 +1,9 @@
+name = "policy"
+format = "yaml"
+
+[fields]
+name = { type = "scalar", semantics = "identity" }
+rules = { type = "set", semantics = "constraint" }
+approvers = { type = "set", semantics = "constraint" }
+body = { type = "prose", semantics = "instruction" }
+

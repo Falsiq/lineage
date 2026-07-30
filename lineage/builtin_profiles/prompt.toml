@@ -1,0 +1,6 @@
+name = "prompt"
+format = "text"
+
+[fields]
+body = { type = "prose", semantics = "instruction" }
+

@@ -1,0 +1,11 @@
+name = "definition"
+format = "json"
+
+[fields]
+name = { type = "scalar", semantics = "identity" }
+model = { type = "scalar", semantics = "binding" }
+provider = { type = "scalar", semantics = "binding" }
+tools = { type = "set", semantics = "capability" }
+policies = { type = "set", semantics = "constraint" }
+prompt = { type = "prose", semantics = "instruction" }
+

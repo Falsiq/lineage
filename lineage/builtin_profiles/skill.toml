@@ -1,0 +1,12 @@
+name = "skill"
+format = "markdown+frontmatter"
+
+[fields]
+name = { type = "scalar", semantics = "identity" }
+triggers = { type = "set", semantics = "activation" }
+tools = { type = "set", semantics = "capability" }
+steps = { type = "seq", semantics = "procedure" }
+invariants = { type = "set", semantics = "constraint" }
+examples = { type = "seq", semantics = "illustration" }
+body = { type = "prose", semantics = "instruction" }
+
