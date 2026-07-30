@@ -6,16 +6,18 @@
 - Branch: `main`
 - Python: 3.13+
 - Contract: not yet published
-- Status: bootstrap
+- Status: in progress
 
 ## Current status
 
-The Python package, `uv` environment, documentation topology, and CLI entry point
-are being bootstrapped. Engine slices S1–S10 are pending on `feature/lineage-v0`.
+The Python package and documentation topology are bootstrapped. S1 is implemented
+on `feature/lineage-v0`; S2–S10 are pending.
 
 ## Public interfaces and storage
 
-No stable engine interface or storage schema is published yet.
+S1 provides the append-only JSONL ledger, immutable SHA-256 blob store,
+artifact/version facts, parent-DAG history, ordered change feed, and integrity
+verification. Contracts are not yet published.
 
 ## Verification
 
