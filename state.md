@@ -10,8 +10,8 @@
 
 ## Current status
 
-The Python package and documentation topology are bootstrapped. S1–S6 are
-implemented on `feature/lineage-v0`; S7–S10 are pending.
+The Python package and documentation topology are bootstrapped. S1–S9 are
+implemented on `feature/lineage-v0`; S10 and public contracts are pending.
 
 ## Public interfaces and storage
 
@@ -22,6 +22,10 @@ canonical normalization, typed scalar/set/sequence/prose diffs, and deterministi
 risk classification with named rules. Proposals have immutable revisions, safe
 field-disjoint rebases, exact-path conflicts, revision-bound gates, replay-first
 behavioral providers, and draft-only admission. Contracts are not yet published.
+Stable/canary channel resolution uses length-prefixed SHA-256 assignment, observations
+drive asymmetric automatic canary rollback, human promotion checks samples, guards,
+and expected effects, and reports label randomized versus observational evidence.
+Attribution exposes proposer mismatch, gate-failure, admission, and rollback rates.
 
 ## Verification
 

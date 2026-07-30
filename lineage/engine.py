@@ -16,6 +16,7 @@ from lineage.gates import GateError, GateVerdict, Policy, required_gates, valida
 from lineage.models import AuthorKind, Evidence, ExpectedEffect
 from lineage.profiles import ParsedContent, Profile, ProfileRegistry, parse_content
 from lineage.provider import BehavioralGateRunner
+from lineage.rollout import RolloutController
 from lineage.store import IntegrityError, LineageStore
 
 Intent = Literal["corrective", "additive", "restrictive", "refactor", "unknown"]
@@ -40,6 +41,7 @@ class LineageEngine:
         self.store = store
         self.profiles = profiles or ProfileRegistry.builtins()
         self.policy = policy or Policy()
+        self.rollout = RolloutController(store, self.policy)
 
     @classmethod
     def init(
@@ -182,9 +184,7 @@ class LineageEngine:
             },
         )
         classes = set(classification["classes"])
-        mismatch = proposal["intent"] not in classes and not (
-            proposal["intent"] == "additive" and "permissive" not in classes
-        )
+        mismatch = proposal["intent"] not in classes
         self.store.append(
             "classification",
             "lineage",
@@ -487,6 +487,132 @@ class LineageEngine:
 
     def _parse_digest(self, profile: Profile, digest: str) -> ParsedContent:
         return parse_content(profile, self.store.get_blob(digest))
+
+    def set_channel(
+        self,
+        subject: str,
+        channel: str,
+        digest: str,
+        *,
+        actor: str,
+        authority: Literal["human", "policy"] = "human",
+        fraction: float | None = None,
+        salt: str | None = None,
+    ) -> dict[str, Any]:
+        return self.rollout.set_channel(
+            subject,
+            channel,
+            digest,
+            actor=actor,
+            authority=authority,
+            fraction=fraction,
+            salt=salt,
+        )
+
+    def channel_digest(self, subject: str, channel: str) -> str | None:
+        return self.rollout.channel_digest(subject, channel)
+
+    def resolve(
+        self,
+        subject: str,
+        run_id: str,
+        *,
+        channel: str = "stable",
+    ) -> dict[str, Any]:
+        return self.rollout.resolve(subject, run_id, channel=channel)
+
+    def observe(self, payload: dict[str, Any], *, actor: str) -> dict[str, Any]:
+        return self.rollout.observe(payload, actor=actor)
+
+    def promote(
+        self,
+        subject: str,
+        *,
+        actor: str,
+        authority: Literal["human", "policy"] = "human",
+    ) -> dict[str, Any]:
+        return self.rollout.promote(subject, actor=actor, authority=authority)
+
+    def rollback(
+        self,
+        subject: str,
+        *,
+        actor: str,
+        to_digest: str | None = None,
+    ) -> dict[str, Any]:
+        return self.rollout.rollback(subject, actor=actor, to_digest=to_digest)
+
+    def effect(self, subject: str, version_digest: str) -> dict[str, Any]:
+        return self.rollout.effect(subject, version_digest)
+
+    def attribution(self) -> dict[str, Any]:
+        by_proposer: dict[str, dict[str, Any]] = {}
+        for proposal in self.store.iter_records({"proposal"}):
+            by_proposer[proposal["proposed_by"]] = {
+                "proposals": 0,
+                "admissions": 0,
+                "gate_failures": 0,
+                "intent_mismatches": 0,
+                "rollbacks": 0,
+                "proposer_kind": proposal["proposer_kind"],
+                "proposer_version": proposal["proposer_version"],
+            }
+        for proposal in self.store.iter_records({"proposal"}):
+            stats = by_proposer[proposal["proposed_by"]]
+            stats["proposals"] += 1
+            revisions = self.store.find("proposal_revision", proposal_id=proposal["id"])
+            classifications = [self.classification_for(revision["id"]) for revision in revisions]
+            stats["intent_mismatches"] += sum(
+                bool(classification["intent_mismatch"]) for classification in classifications
+            )
+            stats["admissions"] += len(self.store.find("admission", proposal_id=proposal["id"]))
+            stats["gate_failures"] += sum(
+                result["verdict"] == "fail"
+                for result in self.store.find("gate_result", proposal_id=proposal["id"])
+            )
+            admitted_versions = {
+                admission["version_digest"]
+                for admission in self.store.find("admission", proposal_id=proposal["id"])
+            }
+            stats["rollbacks"] += sum(
+                move["reason"] == "rollback" and move.get("from_digest") in admitted_versions
+                for move in self.store.iter_records({"channel_move"})
+            )
+        by_class: dict[str, dict[str, int]] = {}
+        for classification in self.store.iter_records({"classification"}):
+            for class_name in classification["classes"]:
+                class_stats = by_class.setdefault(
+                    class_name, {"classifications": 0, "gate_failures": 0}
+                )
+                class_stats["classifications"] += 1
+                class_stats["gate_failures"] += sum(
+                    result["verdict"] == "fail"
+                    for result in self.store.find(
+                        "gate_result", revision_id=classification["revision_id"]
+                    )
+                )
+        return {"by_proposer": by_proposer, "by_class": by_class}
+
+    def gate_alerts(self, *, minimum_results: int = 10) -> list[dict[str, Any]]:
+        alerts: list[dict[str, Any]] = []
+        for gate in ("schema", "policy", "behavioral", "review"):
+            results = self.store.find("gate_result", gate=gate)
+            if len(results) >= minimum_results and all(
+                result["verdict"] == "pass" for result in results
+            ):
+                alerts.append(
+                    self.store.append(
+                        "gate_alert",
+                        "lineage",
+                        {
+                            "gate": gate,
+                            "window": len(results),
+                            "pass_rate": 1.0,
+                            "reason": "gate has no discriminating failures",
+                        },
+                    )
+                )
+        return alerts
 
 
 def render_content(profile: Profile, normalized: dict[str, Any]) -> bytes:

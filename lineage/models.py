@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -50,7 +50,7 @@ class ExpectedEffect(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     metric: str
-    direction: str
+    direction: Literal["up", "down"]
     scope_keys: list[str] = Field(default_factory=list)
 
 
