@@ -43,7 +43,7 @@ and `changes`. Schemas, canonical positive fixtures, and SHA-256 fixture pins ar
 
 ## Last verification
 
-Verified locally on 2026-07-30 with `uv 0.11.14`, CPython 3.13.5, and CPython
+Verified locally on 2026-07-29 with `uv 0.11.14`, CPython 3.13.5, and CPython
 3.14.3:
 
 - `uv sync --locked --python 3.13` — passed
@@ -106,7 +106,7 @@ contract fixtures rather than importing internals or following `body_ref`.
 Automated:
 
 1. Add consumer-owned negative fixtures in each integrating engine.
-2. Run the Conductor black-box system harness against the locally built wheel.
+2. Keep the passing Conductor black-box process smoke in the local/CI integration matrix.
 3. Expand the independently labeled seeded corpus and rerun S10 without relaxing
    thresholds.
 4. Add an organization-specific replay gate runner and frozen scenario set.
