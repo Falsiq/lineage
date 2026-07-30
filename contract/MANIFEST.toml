@@ -2,8 +2,7 @@ contract_version = "1.0.0"
 
 [fixtures]
 "changes-response.json" = "sha256:e54519f13070a40813c6a9f765184892a2e1574c4f565e93a3bdf706ac837b74"
-"content-response.json" = "sha256:fbe5957f882ab76ec242d6da3d94ad8aa9ca200978f80031dbaed1b2cba568f1"
+"content-response.json" = "sha256:b1dcd7f97947c71dac09849658e43bfb691f57827b0436dfc30d79f6bdabba95"
 "gate-request.json" = "sha256:b4b35f3d5f6a14a2fce32be5abda09ad8a28b83f9078072e5f281dbd7427e99d"
 "observation.json" = "sha256:8b64eaf0f5f0010929975b6b8a42dfaeb5432c8cc9af286c01260e3ed5dca137"
-"resolve-response.json" = "sha256:4a1de13f79ac486fa22a50c47a3aa3151ffda33bb066e164fcb0cf77b3e40e89"
-
+"resolve-response.json" = "sha256:54de421bda14577968ceb8846596e8efbaee12ce71ea5a17ea1878c683ff2307"

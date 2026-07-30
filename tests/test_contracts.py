@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import json
 import tomllib
 from pathlib import Path
@@ -33,6 +34,16 @@ def test_rpc_fixtures_pin_contract_version_and_request_ids() -> None:
         fixture = json.loads((CONTRACT / "fixtures" / name).read_text())
         assert fixture["contract_version"] == "1.0.0"
         assert fixture["request_id"].startswith("fixture-")
+
+
+def test_resolve_and_content_fixtures_form_a_coherent_positive_pair() -> None:
+    fixtures = CONTRACT / "fixtures"
+    resolved = json.loads((fixtures / "resolve-response.json").read_text())["result"]
+    content = json.loads((fixtures / "content-response.json").read_text())["result"]
+    decoded = base64.b64decode(content["body_base64"], validate=True)
+
+    assert content["digest"] == digest_bytes(decoded)
+    assert resolved["digest"] == content["digest"]
 
 
 def test_manifest_pins_every_fixture_digest() -> None:

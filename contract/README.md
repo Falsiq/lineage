@@ -16,3 +16,5 @@ Version 1.0.0 covers:
 
 `MANIFEST.toml` pins every positive fixture. Consumer-owned malformed and
 unsupported examples belong in the consumer repository and must not be added here.
+The resolve and content fixtures form one coherent integration pair: their digest
+is the SHA-256 of the decoded `body_base64` bytes.
