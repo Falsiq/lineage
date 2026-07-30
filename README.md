@@ -8,6 +8,8 @@ channel moves.
 Lineage never calls a model, executes an artifact, deletes a version, or makes a
 draft version visible to consumers.
 
+![Lineage mutation-control architecture](docs/architecture.svg)
+
 ## Development
 
 Lineage requires Python 3.13 or newer and uses `uv` exclusively:

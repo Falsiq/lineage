@@ -1,5 +1,7 @@
 # Architecture
 
+![Lineage mutation-control architecture](architecture.svg)
+
 Lineage owns an append-only JSONL ledger and a content-addressed blob store. Records
 describe artifacts, immutable versions, proposals and their revisions, deterministic
 classifications, gate results, admissions, channel moves, observations, and alerts.

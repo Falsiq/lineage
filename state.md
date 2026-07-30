@@ -1,15 +1,15 @@
 # Lineage implementation state
 
+Updated: 2026-07-30
+
 ## Identity
 
 - Component: Lineage diff and mutation engine
-- Authoritative design: `../lineage.md`
-- Current branch: `feature/lineage-v0`
-- Base branch: `main` at `6ade173`
+- Repository status: v0 implementation is merged on `main`
 - Python floor: 3.13
 - Package version: 0.1.0
 - Public contract: 1.0.0
-- Status: implemented; awaiting human review
+- Status: implemented on `main`; release review pending
 
 ## Completed and pending slices
 
@@ -75,16 +75,16 @@ is deliberately small and does not establish broad domain validity.
 - Policy is injected by the host as a digest-pinned value. A policy-file CLI loader
   and organizational approver directory are outside this v0 implementation.
 - The engine does not claim causal effects outside deterministic canary assignment.
-- No release, remote Git operation, package publication, or deployment was performed.
+- No package release or deployment is recorded.
 
 ## Human reviewer instructions
 
 From this repository:
 
 ```console
-git switch feature/lineage-v0
-git log --oneline main..HEAD
-git diff --stat main...HEAD
+git switch main
+git status --short
+git log -10 --oneline
 uv sync --locked --python 3.13
 uv run --python 3.13 pytest -q
 uv run --python 3.13 pytest -q --cov=lineage --cov-branch \
@@ -113,7 +113,7 @@ Automated:
 
 Manual:
 
-1. Review the feature commits and contract 1.0.0 fixtures.
-2. Decide whether the synthetic evidence is sufficient to merge into `main`.
+1. Review the merged implementation and contract 1.0.0 fixtures.
+2. Decide whether the synthetic evidence is sufficient for a release.
 3. Approve any production policy, scenario corpus, canary salts, and gate runner.
-4. Perform merge, remote push, package publication, and deployment if desired.
+4. Perform package publication and deployment if desired.

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Lineage mutation-control architecture and lifecycle</title>
+  <desc id="desc">Candidate artifact content is parsed by a digest-pinned profile, structurally diffed and classified, gated, admitted as an immutable version, then exposed only through audited draft, canary, or stable channel moves. Observations drive guarded promotion or rollback.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .input { fill: #f1f5f9; stroke: #64748b; stroke-width: 2; }
+      .core { fill: #e0f2fe; stroke: #0284c7; stroke-width: 2; }
+      .gate { fill: #fef3c7; stroke: #d97706; stroke-width: 2; }
+      .store { fill: #ede9fe; stroke: #7c3aed; stroke-width: 2; }
+      .live { fill: #dcfce7; stroke: #16a34a; stroke-width: 2; }
+      .line { fill: none; stroke: #334155; stroke-width: 2.2; marker-end: url(#arrow); }
+      .feedback { fill: none; stroke: #7c3aed; stroke-width: 2; stroke-dasharray: 7 5; marker-end: url(#arrow); }
+      .title { fill: #0f172a; font: 700 28px Inter, "Segoe UI", Arial, sans-serif; }
+      .subtitle { fill: #475569; font: 15px Inter, "Segoe UI", Arial, sans-serif; }
+      .label { fill: #0f172a; font: 700 15px Inter, "Segoe UI", Arial, sans-serif; text-anchor: middle; }
+      .small { fill: #475569; font: 12.5px Inter, "Segoe UI", Arial, sans-serif; text-anchor: middle; }
+      .lane { fill: #64748b; font: 700 12px Inter, "Segoe UI", Arial, sans-serif; letter-spacing: 1.4px; }
+      .note { fill: #7c3aed; font: 600 12px Inter, "Segoe UI", Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="560" rx="18"/>
+  <text class="title" x="40" y="48">Lineage · immutable mutation control</text>
+  <text class="subtitle" x="40" y="76">Content becomes live only through typed review, immutable admission, and an audited channel move.</text>
+
+  <text class="lane" x="40" y="112">PROPOSAL AND ADMISSION FLOW</text>
+
+  <rect class="input" x="35" y="140" width="145" height="92" rx="12"/>
+  <text class="label" x="107" y="174">Candidate content</text>
+  <text class="small" x="107" y="198">subject + base digest</text>
+
+  <rect class="core" x="210" y="140" width="155" height="92" rx="12"/>
+  <text class="label" x="287" y="169">Profile parser</text>
+  <text class="small" x="287" y="193">digest-pinned shape</text>
+  <text class="small" x="287" y="212">bounded safe loading</text>
+
+  <rect class="core" x="395" y="140" width="165" height="92" rx="12"/>
+  <text class="label" x="477" y="169">Typed diff</text>
+  <text class="small" x="477" y="193">scalar · set · sequence</text>
+  <text class="small" x="477" y="212">scoped prose</text>
+
+  <rect class="core" x="590" y="140" width="165" height="92" rx="12"/>
+  <text class="label" x="672" y="169">Classification</text>
+  <text class="small" x="672" y="193">named deterministic rules</text>
+  <text class="small" x="672" y="212">risk + intent mismatch</text>
+
+  <rect class="gate" x="785" y="130" width="180" height="112" rx="12"/>
+  <text class="label" x="875" y="160">Admission gates</text>
+  <text class="small" x="875" y="184">schema · policy</text>
+  <text class="small" x="875" y="203">behavioral · review</text>
+  <text class="small" x="875" y="222">exact revision binding</text>
+
+  <rect class="store" x="995" y="130" width="170" height="112" rx="12"/>
+  <text class="label" x="1080" y="160">Immutable version</text>
+  <text class="small" x="1080" y="184">content-addressed blob</text>
+  <text class="small" x="1080" y="203">version DAG</text>
+  <text class="small" x="1080" y="222">draft admission</text>
+
+  <path class="line" d="M180 186 H210"/>
+  <path class="line" d="M365 186 H395"/>
+  <path class="line" d="M560 186 H590"/>
+  <path class="line" d="M755 186 H785"/>
+  <path class="line" d="M965 186 H995"/>
+
+  <text class="lane" x="40" y="292">ROLLOUT, RESOLUTION, AND FEEDBACK</text>
+
+  <rect class="store" x="55" y="325" width="235" height="112" rx="12"/>
+  <text class="label" x="172" y="356">Append-only ledger</text>
+  <text class="small" x="172" y="380">proposals · revisions · gates</text>
+  <text class="small" x="172" y="400">channels · observations · alerts</text>
+  <text class="small" x="172" y="420">rebuildable indexes</text>
+
+  <rect class="gate" x="350" y="325" width="205" height="112" rx="12"/>
+  <text class="label" x="452" y="356">Rollout controller</text>
+  <text class="small" x="452" y="380">canary assignment</text>
+  <text class="small" x="452" y="400">guard checks</text>
+  <text class="small" x="452" y="420">promote or rollback</text>
+
+  <rect class="live" x="615" y="325" width="210" height="112" rx="12"/>
+  <text class="label" x="720" y="356">Channel pointers</text>
+  <text class="small" x="720" y="380">draft · canary · stable</text>
+  <text class="small" x="720" y="400">only pointer moves</text>
+  <text class="small" x="720" y="420">change behavior</text>
+
+  <rect class="core" x="885" y="325" width="235" height="112" rx="12"/>
+  <text class="label" x="1002" y="356">Resolve / content / changes</text>
+  <text class="small" x="1002" y="380">deterministic assignment</text>
+  <text class="small" x="1002" y="400">verified byte export</text>
+  <text class="small" x="1002" y="420">strict CLI + JSONL RPC</text>
+
+  <path class="line" d="M1080 242 V278 H172 V325"/>
+  <path class="line" d="M290 381 H350"/>
+  <path class="line" d="M555 381 H615"/>
+  <path class="line" d="M825 381 H885"/>
+  <path class="feedback" d="M1002 437 V500 H452 V437"/>
+  <text class="note" x="650" y="493">run observations and guard regressions feed rollout decisions</text>
+</svg>
