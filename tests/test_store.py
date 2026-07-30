@@ -144,3 +144,10 @@ def test_verify_detects_channel_ancestry_and_target_errors(tmp_path: Path) -> No
 
     assert any("channel ancestry mismatch" in error for error in errors)
     assert any("invalid channel target" in error for error in errors)
+
+
+def test_blob_lookup_rejects_path_traversal(tmp_path: Path) -> None:
+    store = LineageStore.init(tmp_path)
+
+    with pytest.raises(ValueError, match="invalid SHA-256"):
+        store.get_blob("sha256:../../ledger.jsonl")

@@ -103,13 +103,15 @@ def test_draft_channel_is_never_resolvable(engine: LineageEngine) -> None:
         engine.resolve("prompt:welcome", "run-1", channel="draft")
 
 
-def test_resolve_hot_path_average_is_below_five_ms(engine: LineageEngine) -> None:
-    started = time.perf_counter()
+def test_resolve_hot_path_p99_is_below_five_ms(engine: LineageEngine) -> None:
+    samples_ms: list[float] = []
     for index in range(2_000):
+        started = time.perf_counter()
         engine.resolve("prompt:welcome", f"latency-{index}")
-    average_ms = (time.perf_counter() - started) * 1_000 / 2_000
+        samples_ms.append((time.perf_counter() - started) * 1_000)
+    p99_ms = sorted(samples_ms)[int(len(samples_ms) * 0.99) - 1]
 
-    assert average_ms < 5
+    assert p99_ms < 5
 
 
 def test_guard_regression_automatically_disables_canary(engine: LineageEngine) -> None:

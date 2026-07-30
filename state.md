@@ -48,15 +48,15 @@ Verified locally on 2026-07-29 with `uv 0.11.14`, CPython 3.13.5, and CPython
 
 - `uv sync --locked --python 3.13` — passed
 - `uv run lineage --version` — `lineage 0.1.0`
-- `uv run --python 3.13 pytest -q` — 50 passed
+- `uv run --python 3.13 pytest -q` — 53 passed
 - `uv run --python 3.13 pytest -q --cov=lineage --cov-branch
-  --cov-report=term-missing` — 50 passed, 79% total branch-aware coverage
+  --cov-report=term-missing` — 53 passed, 79% total branch-aware coverage
 - `uv run ruff check .` — passed
 - `uv run ruff format --check .` — passed
 - `uv run --python 3.13 python -m lineage.evaluation` — checked-in result matched;
   all registered kill criteria passed
 - `uv build` — wheel and source distribution built; wheel contains built-in profiles
-- `uv run --python 3.14 pytest -q` — 50 passed
+- `uv run --python 3.14 pytest -q` — 53 passed
 
 The deterministic evaluation reports zero harmful admissions to stable, 100% seeded
 harmful detection, 100% synthetic auto-merge correctness, zero missed conflicts, a
