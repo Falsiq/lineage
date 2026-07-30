@@ -70,6 +70,11 @@ class ProfileRegistry:
     def names(self) -> list[str]:
         return sorted(self._profiles)
 
+    def add(self, profile: Profile) -> None:
+        if profile.name in self._profiles:
+            raise ValueError(f"profile already exists: {profile.name}")
+        self._profiles[profile.name] = profile
+
 
 def load_profile(data: bytes) -> Profile:
     if len(data) > MAX_CONTENT_BYTES:

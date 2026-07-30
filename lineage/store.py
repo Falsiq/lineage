@@ -256,6 +256,7 @@ class LineageStore:
         errors: list[str] = []
         seen_ids: set[str] = set()
         seen_versions: dict[str, dict[str, Any]] = {}
+        channels: dict[tuple[str, str], str] = {}
         for index, record in enumerate(self.records, start=1):
             if record["id"] in seen_ids:
                 errors.append(f"duplicate record id at line {index}: {record['id']}")
@@ -263,6 +264,14 @@ class LineageStore:
             expected = digest_json({key: value for key, value in record.items() if key != "digest"})
             if record["digest"] != expected:
                 errors.append(f"record digest mismatch at line {index}")
+            if record["kind"] == "channel_move":
+                key = (record["subject"], record["channel"])
+                if record["from_digest"] != channels.get(key):
+                    errors.append(f"channel ancestry mismatch at line {index}")
+                target = seen_versions.get(record["to_digest"])
+                if target is None or target["subject"] != record["subject"]:
+                    errors.append(f"invalid channel target at line {index}")
+                channels[key] = record["to_digest"]
             if record["kind"] != "version":
                 continue
             digest = record["content_digest"]

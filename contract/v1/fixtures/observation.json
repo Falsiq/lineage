@@ -1,0 +1,1 @@
+{"assignment":"canary","channel":"canary","content_digest":"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","metrics":{"step_failure_rate":0.0,"verification_fail":0.0},"outcome":"ok","run_id":"run-fixture-1","subject":"skill:invoice-review"}

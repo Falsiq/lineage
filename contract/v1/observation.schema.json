@@ -1,0 +1,52 @@
+{
+  "$id": "https://lineage.local/contracts/v1/observation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assignment": {
+      "enum": [
+        "canary",
+        "control"
+      ]
+    },
+    "channel": {
+      "type": "string"
+    },
+    "content_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "metrics": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "type": "object"
+    },
+    "outcome": {
+      "enum": [
+        "ok",
+        "error",
+        "abandoned"
+      ]
+    },
+    "run_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "subject",
+    "content_digest",
+    "channel",
+    "run_id",
+    "assignment",
+    "metrics",
+    "outcome"
+  ],
+  "title": "Lineage observation",
+  "type": "object"
+}
+

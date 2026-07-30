@@ -14,7 +14,7 @@ from lineage.classification import classify_diff
 from lineage.diffing import typed_diff
 from lineage.gates import GateError, GateVerdict, Policy, required_gates, validate_waiver
 from lineage.models import AuthorKind, Evidence, ExpectedEffect
-from lineage.profiles import ParsedContent, Profile, ProfileRegistry, parse_content
+from lineage.profiles import ParsedContent, Profile, ProfileRegistry, load_profile, parse_content
 from lineage.provider import BehavioralGateRunner
 from lineage.rollout import RolloutController
 from lineage.store import IntegrityError, LineageStore
@@ -41,6 +41,10 @@ class LineageEngine:
         self.store = store
         self.profiles = profiles or ProfileRegistry.builtins()
         self.policy = policy or Policy()
+        for record in store.find("profile"):
+            profile = load_profile(store.get_blob(record["body_digest"]))
+            if profile.name not in self.profiles.names():
+                self.profiles.add(profile)
         self.rollout = RolloutController(store, self.policy)
 
     @classmethod
@@ -56,6 +60,23 @@ class LineageEngine:
     def add_artifact(self, subject: str, profile: str, owner: str, *, actor: str) -> dict[str, Any]:
         self.profiles[profile]
         return self.store.add_artifact(subject, profile, owner, actor=actor)
+
+    def add_profile(self, body: bytes, *, actor: str) -> dict[str, Any]:
+        profile = load_profile(body)
+        if profile.name in self.profiles.names():
+            raise ValueError(f"profile already exists: {profile.name}")
+        body_digest = self.store.put_blob(body)
+        record = self.store.append(
+            "profile",
+            actor,
+            {
+                "name": profile.name,
+                "profile_digest": profile.digest,
+                "body_digest": body_digest,
+            },
+        )
+        self.profiles.add(profile)
+        return record
 
     def import_version(
         self,

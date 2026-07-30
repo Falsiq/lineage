@@ -120,3 +120,27 @@ def test_record_digest_covers_record_payload(tmp_path: Path) -> None:
 
     assert record == stored
     assert store.verify() == []
+
+
+def test_verify_detects_channel_ancestry_and_target_errors(tmp_path: Path) -> None:
+    store = LineageStore.init(tmp_path)
+    store.add_artifact("prompt:welcome", "prompt", "team:product", actor="human:ada")
+    store.append(
+        "channel_move",
+        "human:ada",
+        {
+            "subject": "prompt:welcome",
+            "channel": "stable",
+            "from_digest": "sha256:" + "1" * 64,
+            "to_digest": "sha256:" + "2" * 64,
+            "reason": "initial",
+            "authority": "human",
+            "policy_digest": None,
+            "canary": None,
+        },
+    )
+
+    errors = store.verify()
+
+    assert any("channel ancestry mismatch" in error for error in errors)
+    assert any("invalid channel target" in error for error in errors)

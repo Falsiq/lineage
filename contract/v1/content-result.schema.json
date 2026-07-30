@@ -1,0 +1,22 @@
+{
+  "$id": "https://lineage.local/contracts/v1/content-result.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "body_base64": {
+      "contentEncoding": "base64",
+      "type": "string"
+    },
+    "digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "digest",
+    "body_base64"
+  ],
+  "title": "Lineage content result",
+  "type": "object"
+}
+

@@ -1,0 +1,69 @@
+{
+  "$id": "https://lineage.local/contracts/v1/gate-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "op": {
+      "const": "gate.run"
+    },
+    "payload": {
+      "additionalProperties": false,
+      "properties": {
+        "base_digest": {
+          "type": "string"
+        },
+        "control_digest": {
+          "type": "string"
+        },
+        "policy_digest": {
+          "type": "string"
+        },
+        "profile_digest": {
+          "type": "string"
+        },
+        "proposal_id": {
+          "type": "string"
+        },
+        "revision_id": {
+          "type": "string"
+        },
+        "scenario_digest": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "target_digest": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "revision_id",
+        "subject",
+        "base_digest",
+        "target_digest",
+        "control_digest",
+        "profile_digest",
+        "policy_digest",
+        "scenario_digest"
+      ],
+      "type": "object"
+    },
+    "request_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_version",
+    "request_id",
+    "op",
+    "payload"
+  ],
+  "title": "Lineage behavioral gate request",
+  "type": "object"
+}
+

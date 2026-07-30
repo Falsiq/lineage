@@ -1,0 +1,52 @@
+{
+  "$id": "https://lineage.local/contracts/v1/resolve-result.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assignment": {
+      "enum": [
+        "canary",
+        "control"
+      ]
+    },
+    "assignment_token": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "channel": {
+      "type": "string"
+    },
+    "digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "requested_channel": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "structural_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "subject",
+    "requested_channel",
+    "channel",
+    "run_id",
+    "assignment",
+    "assignment_token",
+    "digest",
+    "structural_digest"
+  ],
+  "title": "Lineage resolve result",
+  "type": "object"
+}
+
