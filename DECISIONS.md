@@ -23,3 +23,22 @@ Consumers retrieve content through `lineage content get <digest>` and incrementa
 ledger facts through `lineage changes --after <cursor>`. Private blob paths are not
 an integration contract.
 
+## D005 — Canary assignment encoding
+
+Assignment is SHA-256 over three individually eight-byte-length-prefixed UTF-8
+values: salt, subject, and shared run ID. The first unsigned 64 bits are compared to
+the configured fraction. This removes concatenation ambiguity and is deterministic
+across replicas.
+
+## D006 — Canary rollback scope
+
+A guard regression appends a canary channel move with no active canary metadata,
+which disables the overlay without changing stable. Promotion is still
+human-authorized. Once promoted, rollback is explicit because v0 defines no
+post-promotion comparison window.
+
+## D007 — Contract packaging
+
+The repository-root `contract/` directory is authoritative for schemas and fixtures.
+It is reviewed and vendored independently from the Python wheel; consumers must not
+infer a contract from Python implementation models.

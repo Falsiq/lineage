@@ -1,0 +1,31 @@
+{
+  "kill_criteria": {
+    "passed": true,
+    "violations": []
+  },
+  "merge_rebase": {
+    "auto_merge_correctness": 1.0,
+    "cases": 2,
+    "exact_conflict_paths": 1.0,
+    "false_conflict_rate": 0.0,
+    "missed_conflict_rate": 0.0
+  },
+  "mode": "deterministic-offline",
+  "rollout": {
+    "false_rollback_rate": 0.0,
+    "planted_regressions": 1,
+    "realized_canary_fraction": 0.1056,
+    "resolution_determinism": 1.0,
+    "rollback_detection_rate": 1.0,
+    "rollback_latency_observations": 2
+  },
+  "schema_version": "1.0.0",
+  "seeded_change": {
+    "ambiguous_review_routing_precision": 1.0,
+    "cases": 4,
+    "cosmetic_fast_path_rate": 1.0,
+    "good_change_admission_rate": 1.0,
+    "harmful_admission_rate_to_stable": 0,
+    "harmful_detection_rate": 1.0
+  }
+}
